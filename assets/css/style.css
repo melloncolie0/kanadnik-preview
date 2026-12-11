@@ -270,6 +270,7 @@ main > section.hero { margin-top: var(--hero-gap); }
 .check a { text-underline-offset: 3px; }
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 10px; }
 .form__status { font-weight: 500; }
+.form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .contact__side { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
 .contact__list { background: var(--lav); padding: clamp(24px, 3vw, 40px); }

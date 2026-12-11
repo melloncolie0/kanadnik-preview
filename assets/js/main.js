@@ -50,10 +50,8 @@
     dialog.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
-  /* Форма заявки.
-     Сайт статический: заявка собирается в письмо на kanadnik@mail.ru.
-     Чтобы заявки приходили без почтового клиента, подключите обработчик
-     (Telegram-бот, CRM или форму хостинга) в функции send(). */
+  /* Форма заявки: отправляется в send.php на хостинге. Где обработчика нет
+     (например, на GitHub Pages), открывается почта с готовым письмом. */
   var form = document.querySelector('[data-form]');
   if (form) {
     var status = form.querySelector('[data-status]');
@@ -64,9 +62,35 @@
       field.querySelector('.field__err').textContent = msg || '';
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     };
-    var send = function (data) {
+    var button = form.querySelector('[type="submit"]');
+    var viaMail = function (data) {
       var body = 'Имя: ' + data.name + '\nКонтакт: ' + data.contact + (data.message ? '\nКомментарий: ' + data.message : '');
       window.location.href = 'mailto:kanadnik@mail.ru?subject=' + encodeURIComponent('Заявка на занятие с сайта') + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Открываем почту с готовым письмом. Если она не открылась, позвоните или напишите в MAX.';
+    };
+    var send = function (data) {
+      if (!window.fetch || !window.FormData) { viaMail(data); return; }
+      button.disabled = true;
+      status.textContent = 'Отправляем…';
+      fetch('send.php', { method: 'POST', body: new FormData(form) })
+        .then(function (r) {
+          if (r.status === 404 || r.status === 405) return 'nohandler';
+          return r.json().then(function (j) { return j && j.ok ? 'ok' : (j && j.error) || 'fail'; }, function () { return 'nohandler'; });
+        })
+        .catch(function () { return 'fail'; })
+        .then(function (res) {
+          button.disabled = false;
+          if (res === 'ok') {
+            form.reset();
+            status.textContent = 'Заявка отправлена. Я свяжусь с вами в ближайшее время.';
+          } else if (res === 'nohandler') {
+            viaMail(data);
+          } else if (res === 'often') {
+            status.textContent = 'Заявка уже отправлена, подождите немного перед следующей.';
+          } else {
+            status.textContent = 'Не получилось отправить. Позвоните по телефону +7 908 139-92-91 или напишите в MAX.';
+          }
+        });
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -81,7 +105,6 @@
       } else checkErr.textContent = '';
       if (!ok) { status.textContent = ''; return; }
       send({ name: name.value.trim(), contact: c, message: form.elements.message.value.trim() });
-      status.textContent = 'Открываем почту с готовым письмом. Если она не открылась, позвоните или напишите в Telegram.';
     });
   }
 
