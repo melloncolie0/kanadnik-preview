@@ -100,8 +100,8 @@
       var c = contact.value.trim();
       var valid = /\S+@\S+\.\S+/.test(c) || c.replace(/\D/g, '').length >= 10;
       if (!valid) { setErr(contact, 'Укажите телефон или e-mail, чтобы я могла ответить'); ok = false; } else setErr(contact, '');
-      if (!form.elements.policy.checked || !form.elements.consent.checked) {
-        checkErr.textContent = 'Отметьте оба согласия, чтобы отправить заявку'; ok = false;
+      if (!form.elements.consent.checked) {
+        checkErr.textContent = 'Отметьте согласие, чтобы отправить заявку'; ok = false;
       } else checkErr.textContent = '';
       if (!ok) { status.textContent = ''; return; }
       send({ name: name.value.trim(), contact: c, message: form.elements.message.value.trim() });

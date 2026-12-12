@@ -17,10 +17,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/Bounded-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/Geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -270,8 +268,7 @@
             <textarea id="f-msg" name="message" rows="3"></textarea>
           </div>
           <div class="form__hp" aria-hidden="true"><label for="f-site">Сайт</label><input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="check"><input type="checkbox" name="policy" required><span>Я соглашаюсь с <a href="https://kanadnikstudy.ru/policy/" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
-          <label class="check"><input type="checkbox" name="consent" required><span>Я даю <a href="https://kanadnikstudy.ru/согласие-на-обработку-персональных-д/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+          <label class="check"><input type="checkbox" name="consent" required><span>Я даю <a href="https://kanadnikstudy.ru/согласие-на-обработку-персональных-д/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="https://kanadnikstudy.ru/policy/" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
           <span class="field__err" data-check-err aria-live="polite"></span>
           <div class="form__foot">
             <button class="btn btn--lime" type="submit">Отправить заявку</button>
@@ -318,12 +315,17 @@
           <a href="https://vk.com/ka_nad_nik_study" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg aria-hidden="true"><use href="#i-vk"/></svg></a>
         </div>
       </div>
+      <div class="footer__visit">
+        <a class="footer__addr" href="https://yandex.ru/maps/?text=%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%2C%20%D1%83%D0%BB.%20%D0%90%D1%80%D1%82%D0%B0%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2034%2F5" target="_blank" rel="noopener">Воронеж, ул. Артамонова, 34/5<br>ЖК «Лазурный»</a>
+        <a class="btn btn--lime" href="#form">Записаться на занятие</a>
+      </div>
     </div>
     <div class="footer__legal">
       <p>Канатникова Надежда Николаевна, ИНН 366514932827</p>
       <nav aria-label="Документы">
         <a href="https://kanadnikstudy.ru/policy/" target="_blank" rel="noopener">Политика конфиденциальности</a>
         <a href="https://kanadnikstudy.ru/cookie-policy/" target="_blank" rel="noopener">Политика использования cookie</a>
+        <a href="https://kanadnikstudy.ru/согласие-на-обработку-персональных-д/" target="_blank" rel="noopener">Согласие на обработку данных</a>
       </nav>
       <a class="up" href="#top">Наверх<svg aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
